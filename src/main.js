@@ -7,12 +7,13 @@ import { products } from './data.js';
 import { requireElement } from './dom.js';
 import { renderCatalog } from './catalog.js';
 import { createCatalogClickHandler } from './actions.js';
-import { CATEGORY_CODES, formatFavoritesCount, formatFoundCount } from './format.js';
+import { formatFavoritesCount, formatFoundCount } from './format.js';
+import { CATEGORIES } from './types/product.js';
+import { DEFAULT_STATE } from './types/filter-state.js';
 import { applyFilters, calculateStats, countByCategory } from './collection.js';
 import { renderStats } from './stats.js';
 import { debounce } from './debounce.js';
 import {
-  DEFAULT_STATE,
   buildFilterUrl,
   describeEmptyResult,
   parseFilterState,
@@ -46,7 +47,7 @@ function update() {
     emptyMessage: hasProducts ? describeEmptyResult(state) : NO_PRODUCTS_MESSAGE,
     resetFormId: hasProducts ? form.id : null,
   });
-  renderStats(statsList, calculateStats(items), countByCategory(items, CATEGORY_CODES));
+  renderStats(statsList, calculateStats(items), countByCategory(items, CATEGORIES));
   foundCount.textContent = formatFoundCount(items.length);
   window.history.replaceState(null, '', buildFilterUrl(state, window.location.href));
 }

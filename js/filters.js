@@ -2,13 +2,12 @@
  * Стан фільтрів каталогу. Ключі об'єкта стану збігаються з атрибутами
  * name полів форми #filters-form: query, category, inStock, sort.
  */
-import { SORT_KEYS } from './collection.js';
-import { CATEGORY_CODES, formatCategory } from './format.js';
-/** Початковий стан - збігається з початковими значеннями полів у розмітці. */
-export const DEFAULT_STATE = Object.freeze({ query: '', category: 'all', inStock: false, sort: 'title-asc' });
+import { formatCategory } from './format.js';
+import { CATEGORIES } from './types/product.js';
+import { DEFAULT_STATE, SORT_KEYS } from './types/filter-state.js';
 const MAX_QUERY_LENGTH = 100;
 function isValidCategory(value) {
-    return value === 'all' || CATEGORY_CODES.includes(value);
+    return value === 'all' || CATEGORIES.includes(value);
 }
 /** Стан з полів форми (FormData). */
 export function readFilterState(form) {
