@@ -1,6 +1,6 @@
 # Грядка — сайт каталогу товарів для саду й городу
 
-**Клієнтські технології Web-програмування. Лабораторна робота №10.** Валідація даних користувача засобами JavaScript.
+**Клієнтські технології Web-програмування. Лабораторна робота №11.** Переведення клієнтського коду на TypeScript: компілятор, модель даних і чисті функції.
 
 Виконав: Конопля Іван, ІН-42/1.
 
@@ -22,7 +22,10 @@
 ## Структура
 
 ```
-Lab10/
+Lab11/
+├── package.json, package-lock.json, tsconfig.json
+├── src/             (вихідний код .ts і ще не переведені .js)
+├── js/              (результат компіляції, не редагувати)
 ├── index.html
 ├── details.html
 ├── about.html
@@ -44,6 +47,33 @@ Lab10/
 ## Джерела медіа
 
 Ілюстрації товарів і відео створено для цього проєкту на основі емодзі зі шрифту Segoe UI Emoji (Microsoft, Windows); фото зі сторонніх сайтів не використовуються.
+
+## TypeScript (ЛР 11)
+
+Вихідний код - у `src/`, каталог `js/`, який підключають сторінки, створює компілятор TypeScript 7 (`npx tsc`). Файли в `js/` не редагуються вручну. До ЛР 19, де з'явиться збирання, `js/` зберігається в репозиторії, бо GitHub Pages публікує сайт з гілки `main` без кроку збирання; перед кожним комітом виконується `npm run build`.
+
+Проєкт змішаний: модулі без звернень до DOM переведено на TypeScript, модулі роботи з DOM і точки входу лишаються на JavaScript до ЛР 12 (`allowJs: true`, `checkJs: false`).
+
+```
+npm install          # TypeScript як залежність розробки
+npm run build        # src/ -> js/ (+ карти коду .js.map)
+npm run watch        # те саме в режимі стеження
+npm run typecheck    # лише перевірка типів (tsc --noEmit)
+```
+
+| Модуль | Що в ньому |
+|---|---|
+| `src/types/product.ts` | `CATEGORIES`, `Category`, `SEASONS`, `Season`, `ProductSpec`, `ProductPackage`, `Product`, `NewProduct = Omit<Product, 'id'>` |
+| `src/types/filter-state.ts` | `SORT_KEYS`, `SortKey`, `FilterState`, `DEFAULT_STATE` |
+| `src/types/review.ts` | `RATINGS`, `Rating`, `Review` |
+| `src/types/validation.ts` | `FieldValue`, `ValidationContext`, `Validator` |
+| `src/data.ts` | `products: readonly Product[]` |
+| `src/format.ts` | `pluralize` зі звуженням `LDMLPluralRule`, `formatCategory` з вичерпною перевіркою `never` |
+| `src/collection.ts` | функції обробки з параметрами `readonly Product[]`, `COMPARATORS satisfies Record<SortKey, Comparator<Product>>`, `countByCategory(): Record<Category, number>`, `findById<T>`, `lookupItem(): LookupResult` |
+| `src/debounce.ts` | узагальнена `debounce<Args extends unknown[]>` |
+| `src/validators.ts` | правила типу `Validator`, `PRODUCT_RULES satisfies Partial<Record<keyof NewProduct, readonly Validator[]>>` |
+
+Типи для кожного поля моделі - у стовпці «Тип TypeScript» словника [docs/model.md](docs/model.md).
 
 ## Валідація форм (ЛР 10)
 
@@ -130,4 +160,4 @@ Lab10/
 
 ## Сайт
 
-https://konoplyai.github.io/Lab10/
+https://konoplyai.github.io/Lab11/
