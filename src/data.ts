@@ -1,15 +1,21 @@
 /**
  * Дані каталогу «Грядка».
  * Лише масив позицій, без логіки. Назви полів - зі словника моделі
- * docs/model.md. У ЛР 14-15 той самий масив надходитиме з REST API.
+ * docs/model.md, типи - з інтерфейсу Product: кожен об'єкт-літерал
+ * перевіряється компілятором. readonly забороняє push, sort і splice:
+ * каталог читає дані, але не змінює їх. У ЛР 14-15 той самий масив
+ * надходитиме з REST API.
  */
-export const products = [
+import type { Product } from './types/product.js';
+
+export const products: readonly Product[] = [
   {
     id: 1,
     title: 'Насіння томату «Бичаче серце»',
     sku: 'NS-0001',
     category: 'seeds',
     price: 35,
+    oldPrice: null,
     priceUnit: 'за пакет (0,2 г)',
     stock: 120,
     addedAt: '2026-02-10',
@@ -36,6 +42,7 @@ export const products = [
     sku: 'GR-0002',
     category: 'soil',
     price: 89,
+    oldPrice: null,
     priceUnit: 'за мішок',
     stock: 40,
     addedAt: '2026-03-01',
@@ -62,7 +69,8 @@ export const products = [
     sku: 'IN-0003',
     category: 'tools',
     price: 349,
-    priceUnit: '',
+    oldPrice: null,
+    priceUnit: null,
     stock: 15,
     addedAt: '2026-01-20',
     image: 'pruner',
@@ -87,7 +95,8 @@ export const products = [
     sku: 'PL-0004',
     category: 'watering',
     price: 219,
-    priceUnit: '',
+    oldPrice: null,
+    priceUnit: null,
     stock: 0,
     addedAt: '2025-11-05',
     image: 'watering-can',
@@ -112,7 +121,8 @@ export const products = [
     sku: 'SD-0005',
     category: 'seedlings',
     price: 280,
-    priceUnit: '',
+    oldPrice: null,
+    priceUnit: null,
     stock: 12,
     addedAt: '2026-03-15',
     image: 'apple-sapling',
@@ -137,6 +147,7 @@ export const products = [
     sku: 'NS-0006',
     category: 'seeds',
     price: 28,
+    oldPrice: null,
     priceUnit: 'за пакет (1 г)',
     stock: 200,
     addedAt: '2026-02-18',
@@ -162,6 +173,7 @@ export const products = [
     sku: 'DB-0007',
     category: 'soil',
     price: 129,
+    oldPrice: null,
     priceUnit: 'за пакет',
     stock: 25,
     addedAt: '2026-02-25',
@@ -187,6 +199,7 @@ export const products = [
     sku: 'CB-0008',
     category: 'seedlings',
     price: 150,
+    oldPrice: null,
     priceUnit: 'за набір',
     stock: 30,
     addedAt: '2025-09-12',
@@ -212,6 +225,7 @@ export const products = [
     sku: 'NS-0009',
     category: 'seeds',
     price: 35,
+    oldPrice: null,
     priceUnit: 'за пакет (2 г)',
     stock: 80,
     addedAt: '2026-03-05',
@@ -237,6 +251,7 @@ export const products = [
     sku: 'NS-0010',
     category: 'seeds',
     price: 42,
+    oldPrice: null,
     priceUnit: 'за пакет (0,3 г)',
     stock: 60,
     addedAt: '2026-01-28',
@@ -261,6 +276,7 @@ export const products = [
     sku: 'SD-0011',
     category: 'seedlings',
     price: 95,
+    oldPrice: null,
     priceUnit: 'за 1 кг',
     stock: 18,
     addedAt: '2025-10-02',
@@ -286,6 +302,7 @@ export const products = [
     sku: 'CB-0012',
     category: 'seedlings',
     price: 180,
+    oldPrice: null,
     priceUnit: 'за набір',
     stock: 0,
     addedAt: '2026-02-20',
@@ -310,7 +327,8 @@ export const products = [
     sku: 'SD-0013',
     category: 'seedlings',
     price: 120,
-    priceUnit: '',
+    oldPrice: null,
+    priceUnit: null,
     stock: 22,
     addedAt: '2026-03-10',
     image: 'iris-seedling',
@@ -334,7 +352,8 @@ export const products = [
     sku: 'SD-0014',
     category: 'seedlings',
     price: 210,
-    priceUnit: '',
+    oldPrice: null,
+    priceUnit: null,
     stock: 9,
     addedAt: '2026-03-18',
     image: 'honeysuckle-seedling',
