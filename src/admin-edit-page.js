@@ -4,7 +4,7 @@
  */
 import { products } from './data.js';
 import { requireElement } from './dom.js';
-import { findProduct } from './details.js';
+import { lookupItem } from './collection.js';
 import { PRODUCT_DEPENDENCIES, PRODUCT_RULES } from './validators.js';
 import {
   clearFormErrors,
@@ -24,7 +24,8 @@ const notFound = requireElement('#edit-not-found');
 const heading = requireElement('#edit-title');
 const breadcrumb = requireElement('.breadcrumbs__current');
 
-const product = findProduct(products, new URLSearchParams(window.location.search).get('id'));
+const result = lookupItem(products, new URLSearchParams(window.location.search).get('id'));
+const product = result.status === 'found' ? result.item : null;
 
 if (product === null) {
   // Товару немає: замість форми - повідомлення з посиланням на адміністрування

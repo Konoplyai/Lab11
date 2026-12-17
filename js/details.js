@@ -1,21 +1,10 @@
 /**
  * Сторінка деталей: пошук товару за параметром адреси і рендер за шаблоном.
- * findProduct і buildPageTitle - чисті функції; решта отримує шаблони,
+ * Пошук товару - lookupItem у collection.ts; buildPageTitle - чиста функція; решта отримує шаблони,
  * контейнер і базову адресу через параметри й нічого не шукає на сторінці сама.
  */
 import { buildDetailsUrl, buildImagePath, formatAvailability, formatCategory, formatDate, formatPrice, formatQuantity, } from './format.js';
 const SITE_NAME = 'Грядка';
-/**
- * Значення з адресного рядка - дані від користувача: приймаємо лише
- * додатне ціле число без зайвих символів, інакше товару немає.
- */
-export function findProduct(products, rawId) {
-    if (rawId === null || !/^[1-9][0-9]{0,5}$/.test(rawId)) {
-        return null;
-    }
-    const id = Number(rawId);
-    return products.find((item) => item.id === id) ?? null;
-}
 /** «Назва товару — Грядка» або «Позицію не знайдено — Грядка». */
 export function buildPageTitle(title) {
     return `${title ?? 'Позицію не знайдено'} — ${SITE_NAME}`;

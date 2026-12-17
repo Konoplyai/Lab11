@@ -8,7 +8,6 @@ import { requireElement } from './dom.js';
 import { renderCatalog } from './catalog.js';
 import { createCatalogClickHandler } from './actions.js';
 import { formatFavoritesCount, formatFoundCount } from './format.js';
-import { CATEGORIES } from './types/product.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
 import { applyFilters, calculateStats, countByCategory } from './collection.js';
 import { renderStats } from './stats.js';
@@ -47,7 +46,7 @@ function update() {
     emptyMessage: hasProducts ? describeEmptyResult(state) : NO_PRODUCTS_MESSAGE,
     resetFormId: hasProducts ? form.id : null,
   });
-  renderStats(statsList, calculateStats(items), countByCategory(items, CATEGORIES));
+  renderStats(statsList, calculateStats(items), countByCategory(items));
   foundCount.textContent = formatFoundCount(items.length);
   window.history.replaceState(null, '', buildFilterUrl(state, window.location.href));
 }
