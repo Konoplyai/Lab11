@@ -1,7 +1,3 @@
-/**
- * Чисті функції форматування: отримують значення через параметри
- * й повертають рядок. Не звертаються до DOM і не змінюють аргументів.
- */
 const LOCALE = 'uk-UA';
 const priceFormat = new Intl.NumberFormat(LOCALE, {
     style: 'currency',
@@ -15,16 +11,6 @@ const numberFormat = new Intl.NumberFormat(LOCALE);
 // тож і форматуємо в UTC, інакше в поясі із зсувом назад вийшло б 9 лютого
 const dateFormat = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'long', timeZone: 'UTC' });
 const pluralRules = new Intl.PluralRules(LOCALE);
-const CATEGORY_LABELS = {
-    seeds: 'Насіння',
-    seedlings: 'Саджанці та цибулини',
-    soil: 'Ґрунти та добрива',
-    tools: 'Інструменти',
-    watering: 'Полив',
-    greenhouse: 'Теплиці та укриття',
-};
-/** Коди всіх категорій у порядку чипів (зокрема тих, де поки немає товарів). */
-export const CATEGORY_CODES = Object.keys(CATEGORY_LABELS);
 /** Сезони посадки або використання товару (поле seasons, ЛР 10). */
 export const SEASON_LABELS = {
     spring: 'Весна',
@@ -48,9 +34,21 @@ export function formatQuantity(count) {
 export function formatDate(isoDate) {
     return dateFormat.format(new Date(isoDate));
 }
-/** Форма слова для числа: pluralize(21, PRODUCT_FORMS) → «товар». */
+/**
+ * Форма слова для числа: pluralize(21, PRODUCT_FORMS) → «товар».
+ * select повертає будь-яку з шести категорій Unicode (LDMLPluralRule),
+ * тож zero і two, яких в українській немає, явно йдуть у other.
+ */
 export function pluralize(count, forms) {
-    return forms[pluralRules.select(count)];
+    const rule = pluralRules.select(count);
+    switch (rule) {
+        case 'one':
+        case 'few':
+        case 'many':
+            return forms[rule];
+        default:
+            return forms.other;
+    }
 }
 /** Текст лічильника: 1 → «У вибраному 1 товар», 5 → «У вибраному 5 товарів». */
 export function formatFavoritesCount(count) {
@@ -60,17 +58,39 @@ export function formatFavoritesCount(count) {
 export function formatFoundCount(count) {
     return `Знайдено ${count} ${pluralize(count, PRODUCT_FORMS)}`;
 }
-/** Код категорії → підпис для людини; невідомий код повертається як є. */
+/**
+ * Код категорії → підпис для людини. Вичерпна перевірка: якщо до CATEGORIES
+ * додати значення, гілка default отримає його замість never, і компілятор
+ * назве пропущену категорію. Під час виконання JavaScript-модулі ще можуть
+ * передати невідомий рядок - тоді він повертається як є.
+ */
 export function formatCategory(code) {
-    return CATEGORY_LABELS[code] ?? code;
+    switch (code) {
+        case 'seeds':
+            return 'Насіння';
+        case 'seedlings':
+            return 'Саджанці та цибулини';
+        case 'soil':
+            return 'Ґрунти та добрива';
+        case 'tools':
+            return 'Інструменти';
+        case 'watering':
+            return 'Полив';
+        case 'greenhouse':
+            return 'Теплиці та укриття';
+        default: {
+            const unreachable = code;
+            return String(unreachable);
+        }
+    }
 }
 /** Позначка наявності для картки й сторінки деталей. */
 export function formatAvailability(inStock) {
     return inStock ? 'Є в наявності' : 'Немає в наявності';
 }
 /**
- * Адреса сторінки деталей: buildDetailsUrl(2, 'https://…/Lab8/index.html')
- * → 'https://…/Lab8/details.html?id=2'. Значення кодує searchParams.
+ * Адреса сторінки деталей: buildDetailsUrl(2, 'https://…/Lab11/index.html')
+ * → 'https://…/Lab11/details.html?id=2'. Значення кодує searchParams.
  */
 export function buildDetailsUrl(id, baseHref) {
     const url = new URL('details.html', baseHref);
